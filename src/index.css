@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -157,8 +156,8 @@ html[data-theme="light"] {
 
 body {
   @apply bg-background text-foreground;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+    "Segoe UI", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -204,5 +203,322 @@ body {
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+.nfc-page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  overflow: hidden;
+  background: var(--background);
+  transition: background-color 500ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.nfc-page::before,
+.nfc-page::after {
+  content: "";
+  position: absolute;
+  border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.nfc-page::before {
+  width: min(72vw, 58rem);
+  aspect-ratio: 1;
+  transform: translate(-55%, 42%);
+  left: 0;
+  bottom: 0;
+}
+
+.nfc-page::after {
+  width: 28rem;
+  aspect-ratio: 1;
+  right: -18rem;
+  top: -16rem;
+}
+
+.nfc-card {
+  position: relative;
+  z-index: 1;
+  width: min(32rem, 100%);
+  height: 17.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem 2rem;
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  background: color-mix(in oklab, var(--background) 92%, var(--foreground));
+  box-shadow: 0 2.5rem 7rem color-mix(in oklab, var(--foreground) 8%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 91% 100%, 0 100%);
+  isolation: isolate;
+  animation: card-reveal 1000ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.nfc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--foreground) 3%, transparent), transparent 38%);
+  pointer-events: none;
+}
+
+.card-orbit {
+  position: absolute;
+  width: 12rem;
+  height: 12rem;
+  right: -5.5rem;
+  top: -5.5rem;
+  border: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent);
+  border-radius: 50%;
+  animation: orbit-enter 1400ms 300ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.card-orbit::after {
+  content: "";
+  position: absolute;
+  width: 0.42rem;
+  height: 0.42rem;
+  left: 1.15rem;
+  bottom: 2.1rem;
+  border-radius: 50%;
+  background: var(--foreground);
+  opacity: 0.55;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.portrait-shell {
+  position: relative;
+  flex: 0 0 6.25rem;
+  width: 6.25rem;
+  height: 6.25rem;
+  animation: portrait-enter 900ms 180ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.portrait-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0.55rem -0.55rem -0.55rem 0.55rem;
+  border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+}
+
+.portrait {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  filter: saturate(0.82) contrast(1.04);
+}
+
+.name-stack {
+  position: relative;
+  min-width: 0;
+  padding-bottom: 0.25rem;
+  animation: copy-enter 850ms 380ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.name-mark {
+  display: none;
+}
+
+.name-stack h1 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+  font-size: 3.5rem;
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.07em;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  flex: 0 0 auto;
+}
+
+.contact-link {
+  min-width: 0;
+  min-height: 4.25rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0;
+  color: var(--foreground);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+  animation: row-enter 700ms calc(650ms + var(--index) * 90ms) cubic-bezier(.16, 1, .3, 1) both;
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+.contact-link:last-child {
+  border-right: 0;
+}
+
+.contact-link:hover {
+  border-bottom-color: var(--foreground);
+}
+
+.contact-icon {
+  width: 1.85rem;
+  height: 1.85rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+  border-radius: 50%;
+  transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.contact-icon svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.contact-link:hover .contact-icon {
+  color: var(--background);
+  background: var(--foreground);
+  transform: rotate(-8deg);
+}
+
+.contact-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.contact-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-handle {
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+@keyframes card-reveal {
+  from { opacity: 0; clip-path: polygon(0 0, 0 0, 0 88%, 0 100%, 0 100%); transform: translateY(1.5rem); }
+  to { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 88%, 91% 100%, 0 100%); transform: translateY(0); }
+}
+
+@keyframes portrait-enter {
+  from { opacity: 0; transform: translateX(-1.5rem) rotate(-8deg); }
+  to { opacity: 1; transform: translateX(0) rotate(0); }
+}
+
+@keyframes copy-enter {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes row-enter {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbit-enter {
+  from { opacity: 0; transform: scale(0.6) rotate(-40deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@media (max-width: 680px) {
+  .nfc-page {
+    padding: 1.25rem;
+  }
+
+  .nfc-card {
+    width: min(24rem, 100%);
+    height: auto;
+    min-height: 0;
+    gap: 1rem;
+    padding: 1.25rem;
+    clip-path: polygon(0 0, 100% 0, 100% 94%, 94% 100%, 0 100%);
+  }
+
+  .identity {
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .portrait-shell {
+    flex-basis: 5.25rem;
+    width: 5.25rem;
+    height: 5.25rem;
+  }
+
+  .name-stack h1 {
+    font-size: 2.75rem;
+  }
+
+  .name-mark {
+    display: none;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-link {
+    min-height: 4.25rem;
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.55rem 0.25rem;
+  }
+
+  .contact-link:last-child {
+    border-bottom: 0;
+  }
+
+  .contact-handle {
+    white-space: normal;
+  }
+}
+
+@media (max-height: 580px) and (orientation: landscape) {
+  .nfc-card {
+    min-height: 0;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 2rem;
+  }
+
+  .contact-grid {
+    border-top: 0;
+  }
+
+  .portrait-shell {
+    flex-basis: 7rem;
+    width: 7rem;
+    height: 7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nfc-card,
+  .portrait-shell,
+  .name-stack,
+  .contact-link,
+  .card-orbit {
+    animation: none;
   }
 }
